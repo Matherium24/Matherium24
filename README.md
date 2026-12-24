@@ -24,6 +24,17 @@ Research in market design, dynamic trading networks, cooperative game theory and
 
 ## My Research in GitHub
 
+**[correlated-ai-committees](https://github.com/Matherium24/correlated-ai-committees)** ([Technical Note PDF](https://github.com/Matherium24/correlated-ai-committees/blob/main/paper/main.pdf)): Formal finite-$N$ failure thresholds and a reproducible multi-agent dependence audit showing how shared AI advisors and correlated errors erode committee safety guarantees.
+
+| Component | Formal Result / Method | Key Artifacts & Findings |
+| :--- | :--- | :--- |
+| **Failure Thresholds** | Two-component Binomial-mixture jury model, Condorcet inversion threshold $\lambda_{\mathrm{crit}}(p) = \frac{2p-1}{2p}$, and Accuracy–Safety Divergence Region ($\pi > \pi^*$) | `src/theory_verify.py`, `tests/test_theory.py` (`sympy` + 200k-draw Monte Carlo verification) |
+| **Quota Impossibility** | Minimal supermajority quota $k^*$, finite-$N$ unanimity ceiling $\lambda_{\max}(N,p,\alpha) = 1 - \frac{1-\alpha^{1/N}}{p}$, and tighter joint safety–recall ceiling $\lambda_{\mathrm{feas}}$ | Exact finite-$N$ proof that anonymous quota tightening cannot substitute for agent decorrelation |
+| **Multi-Agent Audit** | Three-arm audit over 40 ambiguous AI deployment scenarios (`data/cases.json`) comparing homogeneous clones, a shared pro-velocity advisor, and 5 heterogeneous model families | `src/provider_router.py`, `results/summary.json` (shared advisor drove $\bar{\rho}: 0.518 \to 0.739$ and $N_{\mathrm{eff}}: 1.63 \to 1.26$ via synchronized reactance; heterogeneous arm reached $N_{\mathrm{eff}} = 3.21$) |
+| **Dependence Graphs** | Rank-1 spectral gap $(m-1)\rho_0$, exact LP Ollivier–Ricci curvature ($\kappa_{\mathrm{OR}}$ via `scipy.optimize.linprog`), and Augmented Forman–Ricci curvature ($\mathrm{AFRC}_3$) | Fiedler connectivity $1.95 \to 3.28$ ($\kappa_{\mathrm{OR}} = 0.72$) under shared advisor vs. $0.00$ ($\kappa_{\mathrm{OR}} = 0.47$) across heterogeneous families |
+
+<br>
+
 **[GameTheory](https://github.com/Matherium24/GameTheory)**: An open-source Julia package for representing and solving finite strategic-form and extensive-form games using directed graph structures (`Graphs.jl`) and linear programming (`JuMP.jl` with `HiGHS`).
 
 | Component | Solution Concept / Method | Key Routines |
